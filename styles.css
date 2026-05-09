@@ -182,7 +182,7 @@ figcaption { margin-top: -2px; padding: 10px; background: linear-gradient(90deg,
 .offer strong { grid-column: 2; grid-row: 1 / 4; color: var(--red); font-size: 96px; font-weight: 900; }
 .offer strong small { display: block; font-size: .24em; line-height: 1; }
 .offer-cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 66px; margin-top: 10px; padding: 14px 24px; border-radius: 999px; background: linear-gradient(180deg, #f52a23 0%, #c80a10 100%); color: #fff; border: 2px solid var(--gold-2); box-shadow: 0 8px 18px rgba(111,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28); text-decoration: none; font-size: 24px; font-weight: 900; animation: pulse 2.8s infinite ease-in-out; }
-.offer-cta span { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; margin: 0; border-radius: 50%; background: rgba(255,255,255,.96); color: var(--red); font-size: 23px; box-shadow: 0 2px 7px rgba(0,0,0,.18); }
+.offer-cta span { display: inline-grid; place-items: center; width: 48px; height: 40px; padding: 0; margin: 0; border-radius: 50%; background: rgba(255,255,255,.96); color: #13b53f; font-size: 15px; box-shadow: 0 2px 7px rgba(0,0,0,.18); }
 .safe { display: grid; grid-template-columns: 1fr 260px; gap: 24px; border: 2px solid var(--navy); border-radius: 10px; padding: 24px; }
 .safe ul { padding-left: 22px; margin: 20px 0 0; font-size: 20px; line-height: 1.8; font-weight: 900; }
 .safe .photo { min-height: 320px; }
@@ -629,15 +629,15 @@ figcaption {
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 36px;
   margin: 0;
   padding: 0;
-  color: var(--red);
+  color: #13b53f;
   background: rgba(255, 255, 255, .96);
   border-radius: 50%;
   box-shadow: 0 2px 7px rgba(0, 0, 0, .18);
-  font-size: 22px;
+  font-size: 14px;
 }
 .offer ul {
   display: grid;
