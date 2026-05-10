@@ -750,6 +750,8 @@ footer {
   background: linear-gradient(#22d342, #078c25);
   border: 2px solid var(--gold-2);
   box-shadow: 0 4px 0 rgba(0, 65, 16, .55);
+  gap: 6px;
+  font-size: 15px;
 }
 .sticky-cta__button--reserve {
   color: #fff;
@@ -771,6 +773,17 @@ footer {
   font-weight: 900;
 }
 .sticky-cta__line-mark { color: #13b53f; }
+.sticky-cta__stack {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.08;
+  text-align: left;
+  white-space: nowrap;
+}
+.sticky-cta__stack span {
+  display: block;
+}
 .sticky-cta__arrow {
   color: var(--red);
   font-size: 25px;
