@@ -13,6 +13,7 @@
       gtag('js', new Date());
 
       gtag('config', 'AW-18078211726');
+      gtag('config', 'G-VR7C79KFLG');
     </script>
     <!-- ★追加ここまで★ -->
 
@@ -48,7 +49,7 @@
           <img src="./first.webp" alt="たまフィット - 変わりたいを全力サポート！" />
         </div>
         <div class="hero-cta-wrapper">
-          <a href="https://tamafit.github.io/-reserve/reserve/web/" class="cta pulse">
+          <a href="https://tamafit.github.io/-reserve/reserve/web/" class="cta pulse" data-ga4-cta="hero">
             <span class="calendar-mark" aria-hidden="true"></span>無料体験の空きを見る
           </a>
         </div>
@@ -127,7 +128,7 @@
           <div><h3>あなた専用の設備を確保</h3><p>順番待ちなし。あなた専用に確保された設備で、自分のペースでトレーニングに集中できます。</p></div>
           <div class="photo" data-photo="6"></div>
         </article>
-        <a class="cta" href="https://tamafit.github.io/-reserve/reserve/web/"><span class="calendar-mark" aria-hidden="true"></span>無料体験の空きを見る</a>
+        <a class="cta" href="https://tamafit.github.io/-reserve/reserve/web/" data-ga4-cta="middle"><span class="calendar-mark" aria-hidden="true"></span>無料体験の空きを見る</a>
       </section>
 
       <section class="page trainers" id="page-4">
@@ -279,7 +280,7 @@
           <span class="offer-kicker">迷っている方もご安心ください</span>
           <h3>まずは体験で<br />雰囲気を確かめる</h3>
           <strong><small>初回無料</small>体験</strong>
-          <a class="offer-cta" href="https://tamafit.github.io/-reserve/reserve/web/"><span class="calendar-mark" aria-hidden="true"></span>空きを見る</a>
+          <a class="offer-cta" href="https://tamafit.github.io/-reserve/reserve/web/" data-ga4-cta="offer"><span class="calendar-mark" aria-hidden="true"></span>空きを見る</a>
           <ul>
             <li>施設見学だけでもOK</li>
             <li>日程変更・キャンセルはLINE相談OK</li>
@@ -336,16 +337,29 @@
         <span class="sticky-cta__line-mark">LINE</span>
         <span class="sticky-cta__stack"><span>LINEで</span><span>質問</span></span>
       </a>
-      <a class="sticky-cta__button sticky-cta__button--reserve" href="https://tamafit.github.io/-reserve/reserve/web/">
+      <a class="sticky-cta__button sticky-cta__button--reserve" href="https://tamafit.github.io/-reserve/reserve/web/" data-ga4-cta="sticky">
         <span class="sticky-cta__reserve-stack"><span>無料体験</span><span>空きを見る</span></span>
       </a>
     </div>
     <script>
       (() => {
         const stickyCta = document.querySelector(".sticky-cta");
+        const trackedCtas = new Set();
+        const trackReservationCta = (location) => {
+          if (!location || trackedCtas.has(location) || typeof gtag !== "function") return;
+          trackedCtas.add(location);
+          gtag("event", "lp_reservation_click", {
+            cta_location: location,
+            transport_type: "beacon"
+          });
+        };
         const updateStickyCta = () => {
           stickyCta.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.75);
         };
+        document.addEventListener("click", (event) => {
+          const reservationCta = event.target.closest("[data-ga4-cta]");
+          if (reservationCta) trackReservationCta(reservationCta.dataset.ga4Cta);
+        });
         window.addEventListener("scroll", updateStickyCta, { passive: true });
         updateStickyCta();
       })();
