@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "profile": "static-site",
+  "productionBranch": "main",
+  "workflow": ".github/workflows/voicedev.yml",
+  "workflowMode": "stock",
+  "deployment": {
+    "type": "external",
+    "preserveProductionUrl": true,
+    "requiredSecrets": []
+  },
+  "checks": {
+    "test": "auto",
+    "build": "auto",
+    "healthcheckUrl": ""
+  },
+  "handoff": {
+    "runtimeMasterDependency": false,
+    "clientOwnsRuntime": true
+  }
+}
